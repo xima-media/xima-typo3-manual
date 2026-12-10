@@ -35,6 +35,18 @@ final class ModifyButtonBarEventListenerTest extends AbstractFunctionalTestCase
     }
 
     #[Test]
+    public function theManualButtonDoesNotPassTheBackendUiLanguage(): void
+    {
+        $GLOBALS['BE_USER']->uc['lang'] = 'de';
+
+        $buttons = $this->dispatch('/typo3/module/web/layout', ['id' => '1']);
+        $button = $buttons['right'][array_key_first($buttons['right'])][0];
+
+        self::assertStringContainsString('module/help/manual', $button->render());
+        self::assertStringNotContainsString('language', $button->render());
+    }
+
+    #[Test]
     public function theManualModuleItselfGetsNoButton(): void
     {
         $buttons = $this->dispatch('/typo3/module/help/manual', ['id' => '3']);

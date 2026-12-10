@@ -28,13 +28,17 @@ final class RequestParameterResolver
         return max(0, (int)$id);
     }
 
-    public static function getLanguage(ServerRequestInterface $request): ?string
+    public static function getLanguage(ServerRequestInterface $request): ?int
     {
         $parsedBody = $request->getParsedBody();
         $language = (is_array($parsedBody) ? $parsedBody['language'] ?? null : null)
             ?? $request->getQueryParams()['language']
             ?? null;
 
-        return $language === null ? null : (string)$language;
+        if ($language === null || !MathUtility::canBeInterpretedAsInteger($language)) {
+            return null;
+        }
+
+        return (int)$language;
     }
 }

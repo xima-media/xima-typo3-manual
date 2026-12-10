@@ -10,7 +10,6 @@ use TYPO3\CMS\Backend\Template\Components\Buttons\DropDown\DropDownHeader;
 use TYPO3\CMS\Backend\Template\Components\Buttons\DropDown\DropDownItem;
 use TYPO3\CMS\Backend\Template\Components\Buttons\DropDownButton;
 use TYPO3\CMS\Backend\Template\Components\Buttons\LinkButton;
-use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Imaging\IconFactory;
 use TYPO3\CMS\Core\Imaging\IconSize;
 use TYPO3\CMS\Core\Localization\LanguageService;
@@ -129,7 +128,6 @@ final readonly class ManualButtonFactory
             [
                 'id' => $pageId,
                 'context' => $context,
-                'language' => $this->getBackendUser()->uc['lang'] ?? '',
             ]
         );
     }
@@ -142,10 +140,5 @@ final readonly class ManualButtonFactory
     private function getLanguageService(): ?LanguageService
     {
         return $GLOBALS['LANG'] ?? null;
-    }
-
-    private function getBackendUser(): BackendUserAuthentication
-    {
-        return $GLOBALS['BE_USER'];
     }
 }
