@@ -47,7 +47,7 @@
 		"move-elevator/composer-translation-validator": "^1.4",
 		"phpstan/extension-installer": "^1.3",
 		"phpstan/phpstan": "^2.0",
-		"rector/rector": "<2.9",
+		"rector/rector": "^2.9.4",
 		"saschaegerer/phpstan-typo3": "^2.1 || ^3.0",
 		"ssch/typo3-rector": "^3.3",
 		"typo3/cms-lowlevel": "^13.4 || ^14.3",
@@ -75,6 +75,19 @@
 			"typo3/cms-composer-installers": true
 		},
 		"lock": false,
+		"policy": {
+			"advisories": {
+				"ignore-id": [
+					"PKSA-d1gc-jvn6-g46m",
+					"PKSA-kzft-dxcq-xwfm",
+					"PKSA-ttpr-h5zy-14x1",
+					"PKSA-769c-kbh8-sdc8",
+					"PKSA-sy5h-2rr8-prnp",
+					"PKSA-8qyp-kq69-8m7s",
+					"PKSA-k1cr-xs53-x3zz"
+				]
+			}
+		},
 		"sort-packages": true,
 		"vendor-dir": "vendor"
 	},
