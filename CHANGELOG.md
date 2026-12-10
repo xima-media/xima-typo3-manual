@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file. The format foll
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [3.0.0] - unreleased
+## [3.0.0] - 2026-12-10
 
 ### Breaking changes and upgrade from 2.x
 
@@ -117,6 +117,9 @@ Only images are inlined now
 - The navigation and the "on this page" column did not load in the frontend: their shared helper was imported by a
 module specifier that only the backend import map resolves
 - The manual module and the coverage report opened manuals the backend user may not read
+- The doc header buttons passed the backend UI language as preview language, so the manual always opened in the
+default language and forgot the selected one
+- The navigation stopped working when the URL fragment was no valid CSS selector
 - The annotation upgrade wizard no longer issues an `IN ()` statement when there is nothing to migrate
 - The installation wizard crashed on a missing `context` argument and rendered the wrong template for
 non-admin users
