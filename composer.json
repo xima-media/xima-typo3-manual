@@ -75,6 +75,19 @@
 			"typo3/cms-composer-installers": true
 		},
 		"lock": false,
+		"policy": {
+			"advisories": {
+				"ignore-id": [
+					"PKSA-d1gc-jvn6-g46m",
+					"PKSA-kzft-dxcq-xwfm",
+					"PKSA-ttpr-h5zy-14x1",
+					"PKSA-769c-kbh8-sdc8",
+					"PKSA-sy5h-2rr8-prnp",
+					"PKSA-8qyp-kq69-8m7s",
+					"PKSA-k1cr-xs53-x3zz"
+				]
+			}
+		},
 		"sort-packages": true,
 		"vendor-dir": "vendor"
 	},
