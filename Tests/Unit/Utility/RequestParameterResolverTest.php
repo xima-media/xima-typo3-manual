@@ -48,7 +48,28 @@ final class RequestParameterResolverTest extends UnitTestCase
             ->withParsedBody(['language' => 1])
             ->withQueryParams(['language' => '2']);
 
-        self::assertSame('1', RequestParameterResolver::getLanguage($request));
+        self::assertSame(1, RequestParameterResolver::getLanguage($request));
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function nonNumericLanguageDataProvider(): array
+    {
+        return [
+            'backend UI language key' => ['de'],
+            'default UI language' => ['default'],
+            'empty value' => [''],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('nonNumericLanguageDataProvider')]
+    public function getLanguageIgnoresValuesThatAreNoLanguageId(string $language): void
+    {
+        $request = (new ServerRequest('https://example.com/typo3/'))->withQueryParams(['language' => $language]);
+
+        self::assertNull(RequestParameterResolver::getLanguage($request));
     }
 
     #[Test]

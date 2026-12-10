@@ -127,21 +127,22 @@ class ManualController extends ActionController
         return $GLOBALS['LANG'];
     }
 
-    protected function getCurrentLanguage(int $pageId, ?string $languageParam = null): int
+    protected function getCurrentLanguage(int $pageId, ?int $requestedLanguageId = null): int
     {
-        $languageId = (int)$languageParam;
-        if ($languageParam === null) {
-            $states = $this->getBackendUser()->uc['moduleData']['web_view']['States'] ?? [];
-            $languages = $this->getPreviewLanguages($pageId);
-            if (isset($states['languageSelectorValue'], $languages[$states['languageSelectorValue']])) {
-                $languageId = (int)$states['languageSelectorValue'];
-            }
-        } else {
-            $this->getBackendUser()->uc['moduleData']['web_view']['States']['languageSelectorValue'] = $languageId;
+        if ($requestedLanguageId !== null) {
+            $this->getBackendUser()->uc['moduleData']['web_view']['States']['languageSelectorValue'] = $requestedLanguageId;
             $this->getBackendUser()->writeUC();
+
+            return $requestedLanguageId;
         }
 
-        return $languageId;
+        $states = $this->getBackendUser()->uc['moduleData']['web_view']['States'] ?? [];
+        $languages = $this->getPreviewLanguages($pageId);
+        if (isset($states['languageSelectorValue'], $languages[$states['languageSelectorValue']])) {
+            return (int)$states['languageSelectorValue'];
+        }
+
+        return 0;
     }
 
     protected function getBackendUser(): BackendUserAuthentication
@@ -292,7 +293,7 @@ class ManualController extends ActionController
         return RequestParameterResolver::getPageId($this->request);
     }
 
-    protected function resolveLanguageParameter(): ?string
+    protected function resolveLanguageParameter(): ?int
     {
         return RequestParameterResolver::getLanguage($this->request);
     }
