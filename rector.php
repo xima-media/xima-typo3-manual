@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Rector\CodeQuality\Rector\Expression\InlineIfToExplicitIfRector;
 use Rector\Config\RectorConfig;
 use Rector\PostRector\Rector\NameImportingPostRector;
 use Rector\Set\ValueObject\SetList;
@@ -50,4 +51,6 @@ return RectorConfig::configure()
             '*/ext_emconf.php',
         ],
         UseSelectItemInsteadOfArrayRector::class,
+        // Keeps the TYPO3 guard idiom defined('TYPO3') || die();
+        InlineIfToExplicitIfRector::class,
     ]);
